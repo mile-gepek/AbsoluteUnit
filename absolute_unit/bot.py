@@ -24,7 +24,7 @@ def format_magnitude(value: float, decimals_sigfigs: int) -> str:
     fraction = abs(value - integer_part)
 
     integer_str = f"{integer_part:,}"
-    if fraction == 0:
+    if fraction < 10 ** (-decimals_sigfigs):
         return integer_str
 
     exponent = math.floor(math.log10(fraction))
