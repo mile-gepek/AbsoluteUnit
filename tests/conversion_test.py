@@ -137,3 +137,12 @@ def test_currency_conversion(currency_unit_registry: UnitRegistry):
     assert isinstance(result, Ok)
     converted = result.ok()
     assert "usd" in str(converted.units)
+
+
+def test_units_dont_get_reduced(unit_registry: UnitRegistry):
+    quantity = unit_registry("mi / gal")
+    target = str_to_units_container(unit_registry, "km / l")
+    result = convert(quantity, target)
+    assert isinstance(result, Ok)
+    converted = result.ok()
+    assert target == converted.units
