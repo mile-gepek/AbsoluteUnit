@@ -2,7 +2,7 @@ from collections.abc import Sequence
 
 import pint
 from pint import UnitRegistry
-from pint.facets.plain import PlainQuantity
+from pint.facets.plain.objects import PlainQuantity
 from pint.util import UnitsContainer
 from result import Err, Ok, Result
 
@@ -174,7 +174,7 @@ def convert(
     target_unit: UnitsContainer,
 ) -> Result[PlainQuantity[float], ConversionError]:
     try:
-        converted: PlainQuantity[float] = quantity.to(target_unit).to_reduced_units()  # pyright: ignore [reportUnknownVariableType, reportUnknownMemberType]
+        converted: PlainQuantity[float] = quantity.to(target_unit)  # pyright: ignore [reportUnknownVariableType, reportUnknownMemberType]
     except pint.DimensionalityError as e:
         return Err(DimensionalityError(e.dim1, e.dim2))
     return Ok(converted)
