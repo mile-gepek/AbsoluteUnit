@@ -2,6 +2,7 @@ from result import Err
 from rich.pretty import pprint
 
 from absolute_unit import conversion
+from absolute_unit.bot import format_quantity
 from absolute_unit.conversion import get_unit_registry
 from absolute_unit.currencies import CurrencyApiResponse, define_exchange_rates
 
@@ -48,6 +49,7 @@ if __name__ == "__main__":
             continue
 
         converted = converted_res.ok()
+        formatted = format_quantity(converted, 3)
         print("-------------")
         pprint(expr)
-        print(expr, "=", converted, sep="\n")
+        print(expr, "=", converted, "=", formatted, sep="\n")
