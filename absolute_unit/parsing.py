@@ -15,7 +15,7 @@ from typing import ClassVar, Self, overload, override
 
 import pint
 import rich.repr
-from pint.facets.plain import PlainQuantity
+from pint.facets.plain.objects import PlainQuantity
 from pint.util import UnitsContainer
 from result import Err, Ok, Result
 
