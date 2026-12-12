@@ -98,6 +98,7 @@ def test_get_target_unit(unit_registry: UnitRegistry) -> None:
         ("inch", "centimeter"),
         ("pound", "kilogram"),
         ("mile / hour", "kilometer / hour"),
+        ("mile / gallon", "kilometer / liter"),
     ],
 )
 def test_convert(unit_registry: UnitRegistry, src_unit: str, expected_unit: str):
