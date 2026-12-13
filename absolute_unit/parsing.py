@@ -964,7 +964,7 @@ class UnexpectedPrimaryError(ParsingError):
 
 class UndefinedUnitError(ParsingError):
     def __init__(self, unit_token: UnitToken) -> None:
-        super().__init__(f"Invalid unit {unit_token.token}", unit_token.span())
+        super().__init__(f'Invalid unit "{unit_token.token}"', unit_token.span())
 
 
 # Dimensionality errors should be caught during parsing

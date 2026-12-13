@@ -53,7 +53,7 @@ class DimensionalityError(ConversionError):
 
 class InvalidUnitError(UnitError):
     def __init__(self, unit: str) -> None:
-        super().__init__(f"Undefined target units: {unit}")
+        super().__init__(f'Undefined target units: "{unit}"')
 
 
 class UnitInferError(UnitError):
