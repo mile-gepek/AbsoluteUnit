@@ -38,6 +38,7 @@ def clear_ureg_cached_currencies(
         return
     cache = unit_registry._cache  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType, reportPrivateUsage]
     for unit in units:
+        unit = unit.lower()
         invalid_root_unit_keys: list[UnitsContainer] = []
         for key in cache.root_units:  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
             if isinstance(key, UnitsContainer) and unit in key:

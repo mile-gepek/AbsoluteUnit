@@ -12,6 +12,7 @@ from absolute_unit.conversion import (
     infer_target_unit,
     metric_to_imperial,
 )
+from absolute_unit.currencies import clear_currencies, clear_ureg_cached_currencies
 
 
 def str_to_units_container(unit_registry: UnitRegistry, units: str) -> UnitsContainer:
@@ -138,6 +139,20 @@ def test_currency_conversion(currency_unit_registry: UnitRegistry):
     assert isinstance(result, Ok)
     converted = result.ok()
     assert "usd" in str(converted.units)
+
+
+def test_currency_cache_gets_cleared(unit_registry: UnitRegistry):
+    unit_registry.define("eur = [currency]")
+    unit_registry.define("usd = 1.2 eur")
+    _ = unit_registry("1 usd").to("eur")
+
+    clear_currencies(unit_registry, "EUR")
+    clear_ureg_cached_currencies(unit_registry, ["USD"])
+    unit_registry.define("eur = [currency]")
+    unit_registry.define("usd = 1 eur")
+
+    converted = unit_registry("usd").to("eur")
+    assert converted.magnitude == 1
 
 
 def test_units_dont_get_reduced(unit_registry: UnitRegistry):
