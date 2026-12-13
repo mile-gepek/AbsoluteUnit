@@ -19,26 +19,11 @@ from absolute_unit.parsing import ParserMode, format_errors
 logger = logging.getLogger(__name__)
 
 
-def format_magnitude(value: float, decimals_sigfigs: int) -> str:
-    integer_part = int(value)
-    fraction = abs(value - integer_part)
-
-    integer_str = f"{integer_part:,}"
-    if fraction < 10 ** (-decimals_sigfigs):
-        return integer_str
-
-    exponent = math.floor(math.log10(fraction))
-    decimals = decimals_sigfigs - 1 - exponent
-    fraction_str = f"{fraction:.{decimals}f}"[2:]
-
-    return f"{integer_str}.{fraction_str}"
-
-
 def format_quantity(quantity: PlainQuantity[float], decimal_sigfigs: int) -> str:
     magnitude = quantity.magnitude
-    magnitude_formatted = format_magnitude(magnitude, decimal_sigfigs)
+    magnitude_formatted = round(magnitude, decimal_sigfigs)
     units_formatted = f"{quantity.units:~P}"
-    return f"{magnitude_formatted}{units_formatted}"
+    return f"{magnitude_formatted:,}{units_formatted}"
 
 
 class Bot(commands.InteractionBot):
