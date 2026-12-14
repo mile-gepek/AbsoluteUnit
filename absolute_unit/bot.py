@@ -117,7 +117,7 @@ class ConversionCog(commands.Cog):
 
     # disnake's typing on dynamic_cooldown requires the check's argument to be Message,
     # but it allows (and should be typed to allow) interactions
-    @commands.dynamic_cooldown(cooldown_check, commands.BucketType.member)  # pyright: ignore[reportArgumentType]
+    @commands.dynamic_cooldown(cooldown_check, commands.BucketType.member)  # ty: ignore[invalid-argument-type]
     @commands.slash_command()
     async def convert(
         self,
